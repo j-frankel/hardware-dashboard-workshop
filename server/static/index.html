@@ -1,0 +1,90 @@
+<!-- 
+index.html: frontend page of dashboard. Contains status indicators, live values, and a chart
+
+Jacob Frankel & Sally Golding
+ACM x WECE 2026 Arduino Dashboard Workshop 
+-->
+
+<!doctype html>
+<html>
+
+<head>
+  <!-- basic browser settings -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hardware Telemetry Dashboard</title> <!-- title of webpage -->
+
+  <!-- Chart.js library used to make graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Socket.IO client used to receive live data from Python Flask server -->
+  <script src="https://cdn.socket.io/4.0.1/socket.io.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" /> <!-- css file that controls styling -->
+</head>
+
+<body>
+  <!-- main dashboard container -->
+  <div class="wrap">
+    <header class="topbar">
+      <!-- dashboard title -->
+      <h1 class="brand">Hardware Telemetry Dashboard</h1>
+      <div id="conn_pill" class="pill">DISCONNECTED</div> <!-- id="..." is a handle that JS can update -->
+    </header>
+
+    <section class="panel">
+      <div class="grid">
+        <div class="box">
+          <!-- potentiometer telemetry panel -->
+          <div class="box-title">KNOB</div>
+          <!-- curr val display (updated by JS) -->
+          <div id="knob_now" class="big">—</div>
+          <div class="row"> <!-- stats calculated in frontend (min, max, avg) -->
+            <div class="kv"><span class="k">MIN</span><span id="knob_min" class="v">—</span></div>
+            <div class="kv"><span class="k">MAX</span><span id="knob_max" class="v">—</span></div>
+            <div class="kv"><span class="k">AVG</span><span id="knob_avg" class="v">—</span></div>
+          </div>
+        </div>
+
+        <div class="box">
+          <!-- temp sensor telemetry panel -->
+          <div class="box-title">TEMP</div>
+          <div id="temp_now" class="big">—</div>
+          <div class="row">
+            <div class="kv"><span class="k">MIN</span><span id="temp_min" class="v">—</span></div>
+            <div class="kv"><span class="k">MAX</span><span id="temp_max" class="v">—</span></div>
+            <div class="kv"><span class="k">AVG</span><span id="temp_avg" class="v">—</span></div>
+          </div>
+        </div>
+
+        <div class="box box-wide">
+          <!-- live chart showing sensor data over time -->
+          <div class="box-title">TIME SERIES</div>
+          <div class="chart-wrap">
+            <!-- Chart.js renders graph inside this canvas -->
+            <canvas id="chart"></canvas>
+          </div>
+        </div>
+
+        <div class="box box-wide">
+          <!-- backend status info sent by Flask server -->
+          <div class="statusline">
+            <span>SRC:</span> <span id="src_name">—</span> <!-- serial or fake -->
+            <span class="sep">|</span>
+            <span>SENT:</span> <span id="sent_count">—</span> <!-- # of send frames -->
+            <span class="sep">|</span>
+            <span>DROPPED:</span> <span id="drop_count">—</span> <!-- # of lost frames -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!--  frontend logic/activity here
+          connects to backend thru Socket.IO
+          updates dashboard vals w/ telemetry frames
+          updates Chart.js graph  -->
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

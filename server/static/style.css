@@ -1,0 +1,124 @@
+/* 
+style.css: provides colors, fonts, default styles for elements in index.html
+
+Jacob Frankel & Sally Golding
+ACM x WECE 2026 Arduino Dashboard Workshop 
+*/
+
+/* global css vars used thru dashboard for colors */
+:root {
+  --bg: #0b1020;
+  --panel: #101a33;
+  --line: #263659;
+  --fg: #d9e4ff;
+  --muted: #8ea0c7;
+  --accent: #7fd8ff;
+}
+
+/* prevents padding/borders from changing element size calculations */
+* { box-sizing: border-box; }
+
+/* make page fill full browser height */
+html, body { height: 100%; }
+
+/* default page appearance */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* centers dashboard on page and limits max width */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* header contains dashboard title and connection indicator */
+.topbar {
+  display: flex;                    /* horizontal layout */
+  justify-content: space-between;   /* push items to edges */
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand {
+  margin: 0;
+  font-size: 18px;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+/* CONNECTED/DISCONNECTED status label */
+.pill {
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* outer container for dashboard content */
+.panel {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 12px;
+}
+
+/* grid layout for displaying dashboard modules */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 cols */
+  gap: 12px;
+}
+
+/* dashboard module (sensor panel, chart, ...) */
+.box {
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+
+/* allows module to stretch across both cols */
+.box-wide { grid-column: 1 / -1; }
+
+.box-title {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.big {
+  font-size: 44px;
+  color: var(--accent);
+  margin: 8px 0 10px;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.kv { display: flex; gap: 6px; align-items: baseline; }
+.k { font-size: 11px; color: var(--muted); }
+.v { font-size: 13px; }
+
+/* container that specifies Chart.js graph size */
+.chart-wrap {
+  height: 280px;
+  position: relative;
+}
+
+/* bottom status bar where src, sent, dropped are displayed */
+.statusline {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* divider used between status vals */
+.sep { margin: 0 10px; color: var(--line); }
