@@ -127,34 +127,28 @@ socket.on("status", (s) => {
 // 20 Hz telemetry event (20 times/sec). fires whenever backend emits new data
 socket.on("telemetry", (d) => {
 
-    // convert normalized data (0-1) to percentages
-    const knob = toPct(d.pot);
-    const temp = toPct(d.temp);
-    if (knob === null || temp === null) return;
+    // TODO: add knob/pot telemetry
 
-    // update pot and temp telemetry panel elements w/ live data
-    knobNowEl.textContent = `${knob}%`;
+    // convert normalized data (0-1) to percentages
+    const temp = toPct(d.temp);
+    if (temp === null) return;
+
+    // update telemetry panel elements w/ live data
     tempNowEl.textContent = `${temp}%`;
 
     // compute min/max stats live on frontend
-    knobMin = Math.min(knobMin, knob);
-    knobMax = Math.max(knobMax, knob);
     tempMin = Math.min(tempMin, temp);
     tempMax = Math.max(tempMax, temp);
 
-    knobMinEl.textContent = `${knobMin}%`;
-    knobMaxEl.textContent = `${knobMax}%`;
     tempMinEl.textContent = `${tempMin}%`;
     tempMaxEl.textContent = `${tempMax}%`;
 
     // update moving avgs
-    knobAvgEl.textContent = `${pushWindow(knobWin, knob)}%`;
     tempAvgEl.textContent = `${pushWindow(tempWin, temp)}%`;
 
     // add new point to chart
     chart.data.labels.push("");
 
-    chart.data.datasets[0].data.push(knob);
     chart.data.datasets[1].data.push(temp);
 
     // keep only the last 10 secs of data (20 Hz * 10 secs = 200 points)

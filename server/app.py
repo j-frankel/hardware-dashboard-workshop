@@ -16,37 +16,23 @@ from flask_socketio import SocketIO
 from sources import SerialSource, FakeSource, DataSource
 
 def create_source(args) -> tuple[DataSource, str]:
-    # check that a COM port was given if using serial data source
-    if args.source == "serial":
-        if not args.port:   
-            print("ERROR: did not properly specify port. Use --port")
-            sys.exit(1)
-        
-        source = SerialSource(port=args.port, baud=args.baud)
-    else:
-        source = FakeSource()   # use fake source if not specified to use serial
+    # TODO: pick which DataSource to use based on CLI (--source)
+    # TODO: if using serial, require a port and use requested baud rate
+    # TODO: start the source
+    # TODO: if serial fails, fall back to fake mode so the dashboard still works live
 
-    try:
-        source.start()
-        actual = "serial" if args.source == "serial" else "fake"    # string declaring if serial or fake is chosen based on CLI
-        print(f"Source started: {actual}")
-        print(f"Opening serial. port: {args.port}, baud rate: {args.baud}")
-        return source, actual
-    except Exception as e:
-        # if serial fails, use fake source instead
-        print(f"failed to start serial source: {e}")
-        print("using fake source")
-        fake = FakeSource()
-        fake.start()
-        return fake, "fake"
+    raise NotImplementedError("create_source TODO")
     
 def main():
     # argparse handles CLI for you 
     # https://docs.python.org/3/library/argparse.html
     parser = argparse.ArgumentParser()
-    parser.add_argument("--source", choices=["serial", "fake"], default="fake") # add_argument allows user to choose settings in CLI
-    parser.add_argument("--port", help="Windows: COM5, Mac: /dev/tty.usbmodemXXXX, Linux: /dev/ttyACM0 or /dev/ttyUSB0")
-    parser.add_argument("--baud", type=int, default=115200, help="Specify a baud rate such as 9600 or 115200 (115200 is default if unspecified)")
+
+    # TODO: add CLI flags:
+    #  - --source (serial/fake)
+    #  - --port (COM port/tty path)
+    #  - --baud (default 115200)
+
     args = parser.parse_args()
 
     source, src_name = create_source(args)
@@ -71,20 +57,22 @@ def main():
         last_status_t = time.time()
 
         while True: # infinite loop
-            if time.time() - last_status_t >= 1.0:  # if @ least 1 sec passed
-                socketio.emit("status", {"src": src_name, "sent": sent, "dropped": dropped})    # emit sends "status" event to connected browser clients
-                last_status_t = time.time()
+            # TODO: broadcast status every sec:
+            #  - current source (serial/fake)
+            #  - frames sent
+            #  - frames dropped
+
             try:
-                frame = source.read()   # get 1 TelemetryFrame
-                print(frame["t_ms"], frame["pot"])
+                # TODO: read one telemetry frame from active DataSource
+                frame = source.read()
             except Exception:
-                dropped += 1
+                # TODO: if a read fails, count it as dropped and skip emitting telemetry this tick
                 socketio.sleep(sleep_s)
                 continue
 
-            sent += 1
-            socketio.emit("telemetry", frame)
-            # Serial read already blocks until the next line; extra sleep causes queue buildup.
+            # TODO: broadcast telemetry frame to all connected browsers
+            # TODO: throttle loop to ~20 Hz
+
             socketio.sleep(sleep_s)
 
     print("")

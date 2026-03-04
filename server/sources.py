@@ -39,15 +39,10 @@ def validate_frame(frame: Any) -> TelemetryFrame:   # checks if serial data is a
     if not isinstance(frame, dict):
         raise ValueError("frame is not a dict")
 
-    try:
-        t_ms = int(frame["t_ms"])
-        pot = clamp(float(frame["pot"]))
-        temp = clamp(float(frame["temp"]))
+    # TODO: extract t_ms, pot, temp from frame
+    # TODO: return {"t_ms": t_ms, "pot": pot, "temp": temp}
 
-    except (KeyError, TypeError, ValueError) as e:  # if serial parsed wrong (t_ms can't be an int, pot can't be a float, and/or temp can't be a float)
-        raise ValueError(f"bad frame: {e}")
-
-    return {"t_ms": t_ms, "pot": pot, "temp": temp}
+    raise NotImplementedError("validate_frame TODO")
 
 # @dataclass is a decorator that auto generates boiletplate methods like __init__ for classes that mainly store data 
 # https://docs.python.org/3/library/dataclasses.html
@@ -58,22 +53,16 @@ class SerialSource:
     timeout_s: float = 0.2
 
     def start(self) -> None:
-        self.ser = serial.Serial(self.port, self.baud, timeout=self.timeout_s)  # open serial port connection with script
-        time.sleep(1.5)     # give arduino time to auto reset when serial port opens
-        self.ser.reset_input_buffer()   # clear any garbage data from the serial port
+        # TODO: open serial port
+        # TODO: sleep 1.5s, then clear input buffer
+        raise NotImplementedError("SerialSource.start TODO")
 
     def read(self) -> TelemetryFrame:
-        line = self.ser.readline().decode("utf-8", errors="replace").strip()    # ensures read line is a string w/ nothing but the json formatting (no \n)
-        if not line:    # if empty string or \n
-            raise ValueError("empty line or timeout")
-        
-        try:
-            if not line.startswith("{"):    # check if sent data is json format
-                raise ValueError("non-json line")
-            serial_dict = json.loads(line)  # turn json string into dict
-            return validate_frame(serial_dict)
-        except:
-            raise ValueError(f"bad json: {line}")
+        # TODO: read one line
+        # TODO: if empty, raise ValueError("empty line or timeout")
+        # TODO: if doesn't start w/ "{", raise ValueError("non-json line")
+        # TODO: turn line to json and send TelemetryFrame
+        raise NotImplementedError("SerialSource.read TODO")
     
 @dataclass
 class FakeSource:

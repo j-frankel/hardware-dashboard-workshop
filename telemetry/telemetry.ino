@@ -5,8 +5,7 @@ Jacob Frankel & Sally Golding
 ACM x WECE 2026 Arduino Dashboard Workshop 
 */
 
-const int POT_PIN = A0;
-const int TEMP_PIN = A5;
+// TODO: set pins for potentiometer and temp sensor
 
 // prevents analog data from one sensor to bleed into the other
 int readStableAnalog(int pin) {
@@ -16,39 +15,30 @@ int readStableAnalog(int pin) {
 }
 
 void setup() {
-    Serial.begin(115200);
+    // TODO: setup serial and baud rate
 }
 
 void loop() {
 
-    // read analog pins
-    int pot_raw = readStableAnalog(POT_PIN);
-    int temp_raw = readStableAnalog(TEMP_PIN);
+    // TODO: read analog pins
 
-    // normalize
-    float pot = pot_raw / 1023.0;
-    float temp = temp_raw / 1023.0;
+    // TODO: normalize pin vals
 
-    unsigned long t = millis(); // capture time
+    // TODO: capture time for chart
 
-    // smoke test to see if Arduino prints values to console
-    // Serial.print("POT:");
-    // Serial.print(pot);
+    // TODO: write test to print arduino port vals to console
 
-    // Serial.print(" TEMP:");
-    // Serial.println(temp);
 
-    // print json data to serial
-    Serial.print("{\"t_ms\":");
-    Serial.print(t);
+    // Serial.print("{\"t_ms\":");
+    // Serial.print(t);
 
-    Serial.print(",\"pot\":");
-    Serial.print(pot, 4);
+    // Serial.print(",\"pot\":");
+    // Serial.print(pot, 4);
 
-    Serial.print(",\"temp\":");
-    Serial.print(temp, 4);
+    // Serial.print(",\"temp\":");
+    // Serial.print(temp, 4);
 
-    Serial.println("}");
+    // Serial.println("}");
 
     delay(50);
 }
